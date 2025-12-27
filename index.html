@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gung Yuda | Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #0f172a;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(2,6,23,0.85);
+      backdrop-filter: blur(6px);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      margin-left: 18px;
+      color: #cbd5f5;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    /* HERO SLIDER */
+    .hero {
+      position: relative;
+      height: 85vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      height: 100%;
+      transition: transform 1s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(2,6,23,0.65);
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      max-width: 1100px;
+      padding: 0 40px;
+      z-index: 2;
+    }
+
+    .hero-text h2 {
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-text p {
+      max-width: 550px;
+      color: #cbd5f5;
+      font-size: 1.05rem;
+    }
+
+    /* SECTION */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 50px 40px;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      color: #38bdf8;
+      margin-bottom: 14px;
+    }
+
+    /* SCROLL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ABOUT */
+    #about p {
+      max-width: 750px;
+      color: #d1d5db;
+    }
+
+    /* SKILLS */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .skill {
+      background-color: #020617;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .project-card {
+      background-color: #020617;
+      padding: 20px;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(56,189,248,0.25);
+    }
+
+    /* CONTACT */
+    .contact-box {
+      background-color: #020617;
+      padding: 24px;
+      border-radius: 12px;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .contact-box a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 22px;
+      background-color: #38bdf8;
+      color: #020617;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #020617;
+      text-align: center;
+      padding: 26px;
+      margin-top: 40px;
+    }
+
+    .social-links a {
+      margin: 0 8px;
+      color: #cbd5f5;
+    }
+
+    .social-links a:hover {
+      color: #38bdf8;
+    }
+
+    @media (max-width: 600px) {
+      .hero-text h2 {
+        font-size: 2.1rem;
+      }
+
+      section {
+        padding: 45px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Gung Yuda</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO SLIDER -->
+<div class="hero">
+  <div class="slides" id="slides">
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1491553895911-0055eca6402d')"></div>
+  </div>
+
+  <div class="hero-text">
+    <h2>Hi, I’m Gung Yuda 👋</h2>
+    <p>
+      Web developer who enjoys building clean, modern,
+      and meaningful digital experiences.
+    </p>
+  </div>
+</div>
+
+<section id="about" class="reveal">
+  <h2>About Me</h2>
+  <p>
+    I am a beginner web developer focusing on strong fundamentals,
+    clean UI, and responsive layouts. I believe simplicity is the
+    key to great user experiences.
+  </p>
+</section>
+
+<section id="skills" class="reveal">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Responsive Design</div>
+    <div class="skill">UI/UX Basics</div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2>Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <h3>Personal Portfolio</h3>
+      <p>Portfolio website using pure HTML, CSS, and JavaScript.</p>
+    </div>
+    <div class="project-card">
+      <h3>Landing Page</h3>
+      <p>Dark mode landing page with clean layout.</p>
+    </div>
+    <div class="project-card">
+      <h3>Grid UI</h3>
+      <p>Responsive layout built with CSS Grid.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact</h2>
+  <div class="contact-box">
+    <p>Let’s connect and grow together.</p>
+    <a href="https://www.linkedin.com/in/gungyuda" target="_blank">
+      Connect on LinkedIn
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Gung Yuda</p>
+  <div class="social-links">
+    <a href="https://www.linkedin.com/in/gungyuda" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/gungyuda" target="_blank">LinkedIn</a>
+    <a href="https://instagram.com/gungyuda" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+  /* SLIDER */
+  const slides = document.getElementById('slides');
+  let index = 0;
+
+  setInterval(() => {
+    index = (index + 1) % slides.children.length;
+    slides.style.transform = `translateX(-${index * 100}%)`;
+  }, 3000);
+
+  /* SCROLL REVEAL */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(r => observer.observe(r));
+</script>
+
+</body>
+</html>
